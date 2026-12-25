@@ -8,6 +8,8 @@ import type {
   CalendarEvent,
   EditScope,
   EventInput,
+  OAuthSettings,
+  OAuthSettingsView,
   Provider,
   ProviderStatus,
   RemoteCalendar,
@@ -15,6 +17,8 @@ import type {
 
 export const backend = {
   providerStatus: () => invoke<ProviderStatus>('provider_status'),
+  getOAuthSettings: () => invoke<OAuthSettingsView>('get_oauth_settings'),
+  saveOAuthSettings: (settings: OAuthSettings) => invoke<OAuthSettingsView>('save_oauth_settings', { settings }),
   listAccounts: () => invoke<Account[]>('list_accounts'),
   connectAccount: (provider: Provider) => invoke<Account>('connect_account', { provider }),
   cancelConnect: () => invoke<void>('cancel_connect'),

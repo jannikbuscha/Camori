@@ -78,6 +78,26 @@ export interface EventInput {
 /** Which part of a recurring series an edit applies to. */
 export type EditScope = 'instance' | 'series';
 
+/** OAuth client credentials as entered in the settings (empty string = not set). */
+export interface OAuthSettings {
+  googleClientId: string;
+  googleClientSecret: string;
+  microsoftClientId: string;
+  microsoftTenant: string;
+}
+
+/** Where an effective OAuth value comes from. */
+export type OAuthValueSource = 'env' | 'file' | 'builtIn';
+
+export type OAuthSources = Record<keyof OAuthSettings, OAuthValueSource | null>;
+
+export interface OAuthSettingsView {
+  values: OAuthSettings;
+  sources: OAuthSources;
+  status: ProviderStatus;
+  file: string;
+}
+
 export interface ProviderStatus {
   googleConfigured: boolean;
   outlookConfigured: boolean;

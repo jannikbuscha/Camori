@@ -9,8 +9,9 @@ use tokio::sync::oneshot;
 
 use crate::accounts::AccountStore;
 use crate::api::ApiClient;
-use crate::config::OAuthConfig;
+use crate::config::{self, OAuthConfig};
 use crate::error::Result;
+use crate::models::{OAuthSettings, OAuthSettingsView};
 use crate::tokens::TokenStore;
 
 pub struct AppState {
@@ -46,6 +47,16 @@ impl AppState {
     /// Reads the OAuth configuration fresh, so an edited `oauth.json` applies without restart.
     pub fn oauth_config(&self) -> Result<OAuthConfig> {
         OAuthConfig::load(&self.config_dir)
+    }
+
+    /// OAuth credentials as shown on the settings page.
+    pub fn oauth_settings(&self) -> Result<OAuthSettingsView> {
+        config::settings_view(&self.config_dir)
+    }
+
+    /// Stores the OAuth credentials entered on the settings page.
+    pub fn save_oauth_settings(&self, settings: &OAuthSettings) -> Result<OAuthSettingsView> {
+        config::save_settings(&self.config_dir, settings)
     }
 
     /// Request context for a connected account.

@@ -72,16 +72,16 @@
   background: var(--danger);
 }
 
+/* Full header height, icons vertically centred like the other header buttons. */
 .window-controls {
   display: flex;
-  align-self: flex-start;
-  height: 40px;
+  align-self: stretch;
   margin-left: 10px;
 }
 
 .wc-btn {
   width: 46px;
-  height: 40px;
+  height: 100%;
   display: grid;
   place-items: center;
   color: var(--fg);
@@ -120,12 +120,37 @@
   }
 }
 
+@media (max-width: 480px) {
+  /* Sync runs automatically and stays available in the command menu. */
+  .header-actions .sync-btn {
+    display: none;
+  }
+}
+
 @media (max-width: 420px) {
   .header-actions .icon-btn {
     width: 28px;
   }
 
+  .header-title .year {
+    display: none;
+  }
+
   .wc-btn {
     width: 32px;
+  }
+}
+
+@media (max-width: 380px) {
+  .header {
+    padding-left: 10px;
+  }
+
+  .view-btn {
+    padding: 0 4px;
+  }
+
+  .wc-btn {
+    width: 28px;
   }
 }

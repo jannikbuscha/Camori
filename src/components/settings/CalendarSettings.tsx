@@ -13,6 +13,7 @@ import { GoogleCalendarIcon, OutlookIcon, ProviderIcon } from '../icons';
 import { Floating, rectOf } from '../ui/Floating';
 import { MenuItem, MenuSeparator } from '../ui/Menu';
 import { ConnectDialog } from './ConnectDialog';
+import { OAuthCredentials } from './OAuthCredentials';
 
 export function CalendarSettings({ accountId }: { accountId?: string }) {
   const t = useT();
@@ -50,6 +51,11 @@ export function CalendarSettings({ accountId }: { accountId?: string }) {
           <AccountRow key={a.id} account={a} />
         ))}
       </div>
+
+      <div className="settings-divider" />
+      <h2 className="settings-h2">{t('credentialsTitle')}</h2>
+      <p className="settings-desc">{t('credentialsDesc')}</p>
+      <OAuthCredentials />
       {connectDialog && <ConnectDialog provider={connectDialog} onClose={() => setConnectDialog(null)} />}
     </div>
   );

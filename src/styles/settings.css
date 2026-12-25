@@ -356,3 +356,157 @@
     width: 100%;
   }
 }
+
+/* Tabs inside "Allgemein" */
+.settings-tabs {
+  display: flex;
+  gap: 2px;
+  margin: -10px 0 22px;
+  border-bottom: 1px solid var(--surface-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.settings-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.settings-tab {
+  position: relative;
+  flex: none;
+  padding: 8px 10px 11px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  font-weight: 700;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.settings-tab:hover {
+  color: var(--fg-strong);
+  background: var(--hover);
+}
+
+.settings-tab.active {
+  color: var(--fg-strong);
+}
+
+.settings-tab.active::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--fg-strong);
+}
+
+/* OAuth credentials */
+.oauth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.oauth-provider {
+  margin: 0;
+  min-width: 0;
+  padding: 14px 16px 12px;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+}
+
+.oauth-form.single .oauth-provider {
+  padding: 0;
+  border: none;
+}
+
+.oauth-provider-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.oauth-provider-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+
+.account-status.muted {
+  color: var(--fg-muted);
+  font-weight: 600;
+}
+
+.oauth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.oauth-field label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+.oauth-input {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.oauth-input .field {
+  flex: 1;
+  height: 32px;
+}
+
+.oauth-source {
+  margin: 0;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.oauth-help {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--fg);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.oauth-help .link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  color: var(--accent);
+}
+
+.oauth-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.oauth-file {
+  flex: 1;
+  min-width: 0;
+  font-size: 11.5px;
+  word-break: break-all;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.oauth-error {
+  margin: 0;
+}
+
+.connect-dialog .oauth-form {
+  text-align: left;
+}

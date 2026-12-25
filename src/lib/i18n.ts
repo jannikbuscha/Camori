@@ -143,11 +143,6 @@ const de = {
   signInGoogle: 'Mit Google anmelden',
   signInMicrosoft: 'Mit Microsoft anmelden',
   waitingForBrowser: 'Warte auf die Anmeldung im Browser …',
-  notConfiguredTitle: 'OAuth-Client fehlt',
-  notConfiguredGoogle:
-    'Für Google wird eine eigene OAuth-Client-ID (Typ „Desktop-App“) benötigt. Setze CAMORI_GOOGLE_CLIENT_ID und CAMORI_GOOGLE_CLIENT_SECRET oder lege eine oauth.json an (siehe README).',
-  notConfiguredOutlook:
-    'Für Outlook wird eine eigene App-Registrierung in Microsoft Entra ID benötigt. Setze CAMORI_MS_CLIENT_ID (optional CAMORI_MS_TENANT) oder lege eine oauth.json an (siehe README).',
   desktopOnly: 'Nur in der Desktop-App verfügbar.',
 
   langFormat: 'Sprache & Format',
@@ -225,6 +220,29 @@ const de = {
   err_api: 'Der Kalenderdienst hat einen Fehler gemeldet.',
   err_storage: 'Daten konnten nicht gespeichert werden.',
   err_internal: 'Unerwarteter Fehler.',
+  credentialsTitle: 'Zugangsdaten',
+  credentialsDesc:
+    'Camori meldet sich über deine eigene OAuth-App bei Google und Microsoft an. Trage hier die Zugangsdaten aus der Google Cloud Console bzw. aus Microsoft Entra ein.',
+  credentialsConnectHint: 'Trage zuerst die Zugangsdaten deiner OAuth-App ein. Danach kannst du dich anmelden.',
+  credentialsConfigured: 'Eingerichtet',
+  credentialsMissing: 'Nicht eingerichtet',
+  credentialsSaved: 'Zugangsdaten gespeichert',
+  credentialsFile: 'Gespeichert in {file}',
+  clientId: 'Client-ID',
+  clientSecret: 'Clientschlüssel',
+  msClientId: 'Anwendungs-ID (Client)',
+  msTenant: 'Verzeichnis-ID (Tenant)',
+  msTenantPlaceholder: 'Optional, z. B. contoso.onmicrosoft.com',
+  showSecret: 'Anzeigen',
+  hideSecret: 'Verbergen',
+  sourceEnv: 'Wird durch die Umgebungsvariable {name} vorgegeben.',
+  sourceBuiltIn: 'In der App hinterlegt. Ein Eintrag hier hat Vorrang.',
+  googleCredentialsHelp:
+    'Google Cloud Console → APIs & Dienste → Anmeldedaten → OAuth-Client-ID vom Typ „Desktop-App“. Die Google Calendar API muss aktiviert sein.',
+  msCredentialsHelp:
+    'Microsoft Entra → App-Registrierungen → Plattform „Mobile und Desktopanwendungen“ mit der Umleitungs-URI http://localhost und den Berechtigungen Calendars.ReadWrite, User.Read und offline_access.',
+  openGoogleConsole: 'Google Cloud Console öffnen',
+  openEntra: 'Microsoft Entra öffnen',
 };
 
 export type MessageKey = keyof typeof de;
@@ -372,11 +390,6 @@ const en: Record<MessageKey, string> = {
   signInGoogle: 'Sign in with Google',
   signInMicrosoft: 'Sign in with Microsoft',
   waitingForBrowser: 'Waiting for sign-in in the browser …',
-  notConfiguredTitle: 'OAuth client missing',
-  notConfiguredGoogle:
-    'Google requires your own OAuth client ID (type "Desktop app"). Set CAMORI_GOOGLE_CLIENT_ID and CAMORI_GOOGLE_CLIENT_SECRET or create an oauth.json (see README).',
-  notConfiguredOutlook:
-    'Outlook requires your own app registration in Microsoft Entra ID. Set CAMORI_MS_CLIENT_ID (optionally CAMORI_MS_TENANT) or create an oauth.json (see README).',
   desktopOnly: 'Only available in the desktop app.',
 
   langFormat: 'Language & format',
@@ -454,6 +467,29 @@ const en: Record<MessageKey, string> = {
   err_api: 'The calendar service reported an error.',
   err_storage: 'Data could not be saved.',
   err_internal: 'Unexpected error.',
+  credentialsTitle: 'Credentials',
+  credentialsDesc:
+    'Camori signs in to Google and Microsoft through your own OAuth app. Enter the credentials from the Google Cloud Console or Microsoft Entra here.',
+  credentialsConnectHint: 'Enter the credentials of your OAuth app first. Then you can sign in.',
+  credentialsConfigured: 'Set up',
+  credentialsMissing: 'Not set up',
+  credentialsSaved: 'Credentials saved',
+  credentialsFile: 'Stored in {file}',
+  clientId: 'Client ID',
+  clientSecret: 'Client secret',
+  msClientId: 'Application (client) ID',
+  msTenant: 'Directory (tenant) ID',
+  msTenantPlaceholder: 'Optional, e.g. contoso.onmicrosoft.com',
+  showSecret: 'Show',
+  hideSecret: 'Hide',
+  sourceEnv: 'Set by the environment variable {name}.',
+  sourceBuiltIn: 'Built into the app. A value entered here takes precedence.',
+  googleCredentialsHelp:
+    'Google Cloud Console → APIs & Services → Credentials → OAuth client ID of type "Desktop app". The Google Calendar API must be enabled.',
+  msCredentialsHelp:
+    'Microsoft Entra → App registrations → platform "Mobile and desktop applications" with the redirect URI http://localhost and the permissions Calendars.ReadWrite, User.Read and offline_access.',
+  openGoogleConsole: 'Open Google Cloud Console',
+  openEntra: 'Open Microsoft Entra',
 };
 
 export type Language = 'de' | 'en';

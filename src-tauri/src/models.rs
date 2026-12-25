@@ -139,6 +139,50 @@ pub struct ProviderStatus {
     pub outlook_configured: bool,
 }
 
+/// OAuth client credentials as entered in the settings (stored in `oauth.json`).
+/// Empty strings mean "not set".
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct OAuthSettings {
+    pub google_client_id: String,
+    pub google_client_secret: String,
+    pub microsoft_client_id: String,
+    pub microsoft_tenant: String,
+}
+
+/// Where the effective value of an OAuth setting comes from.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub enum OAuthValueSource {
+    /// `CAMORI_*` environment variable at runtime (overrides the settings).
+    Env,
+    /// Entered in the settings (`oauth.json`).
+    File,
+    /// Embedded at build time.
+    BuiltIn,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct OAuthSources {
+    pub google_client_id: Option<OAuthValueSource>,
+    pub google_client_secret: Option<OAuthValueSource>,
+    pub microsoft_client_id: Option<OAuthValueSource>,
+    pub microsoft_tenant: Option<OAuthValueSource>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct OAuthSettingsView {
+    /// Values stored in the settings file.
+    pub values: OAuthSettings,
+    /// Source of each effective value (`None` = not configured anywhere).
+    pub sources: OAuthSources,
+    pub status: ProviderStatus,
+    /// Location of the settings file, for reference.
+    pub file: String,
+}
+
 /// Returns the trimmed string, or `None` if it is missing or blank.
 pub fn non_empty(value: Option<&str>) -> Option<&str> {
     value.map(str::trim).filter(|v| !v.is_empty())

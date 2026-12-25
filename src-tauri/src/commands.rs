@@ -6,7 +6,8 @@ use tauri_plugin_opener::OpenerExt;
 use crate::datetime::{format_instant, parse_instant};
 use crate::error::{BackendError, Result};
 use crate::models::{
-    Account, CalendarEvent, EditScope, EventInput, Provider, ProviderStatus, RemoteCalendar,
+    Account, CalendarEvent, EditScope, EventInput, OAuthSettings, OAuthSettingsView, Provider,
+    ProviderStatus, RemoteCalendar,
 };
 use crate::state::AppState;
 use crate::{google, oauth, outlook};
@@ -14,6 +15,21 @@ use crate::{google, oauth, outlook};
 #[tauri::command]
 pub async fn provider_status(state: State<'_, AppState>) -> Result<ProviderStatus> {
     Ok(state.oauth_config()?.status())
+}
+
+/// OAuth credentials for the settings page.
+#[tauri::command]
+pub async fn get_oauth_settings(state: State<'_, AppState>) -> Result<OAuthSettingsView> {
+    state.oauth_settings()
+}
+
+/// Saves the OAuth credentials entered on the settings page.
+#[tauri::command]
+pub async fn save_oauth_settings(
+    state: State<'_, AppState>,
+    settings: OAuthSettings,
+) -> Result<OAuthSettingsView> {
+    state.save_oauth_settings(&settings)
 }
 
 #[tauri::command]

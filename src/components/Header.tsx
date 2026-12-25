@@ -1,4 +1,4 @@
-import { CalendarDays, ChevronLeft, ChevronRight, Circle, Copy, Minus, RefreshCw, Square, X } from 'lucide-react';
+import { CalendarDays, ChevronLeft, ChevronRight, Circle, Copy, Minus, RefreshCw, Settings, Square, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { monthName, parseKey } from '../lib/datetime';
@@ -132,6 +132,14 @@ export function Header({ range }: { range: ViewRange }) {
           onClick={() => setCalMenu(calMenu ? null : rectOf(calBtn.current!))}
         >
           <CalendarDays size={17} />
+        </button>
+        <button
+          className="icon-btn"
+          title={`${t('settings')} (${t('kbdCtrl')}+,)`}
+          aria-label={t('settings')}
+          onClick={() => useUi.getState().openSettings()}
+        >
+          <Settings size={17} />
         </button>
       </nav>
       {isTauri && <WindowControls />}

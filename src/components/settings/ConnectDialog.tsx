@@ -8,6 +8,7 @@ import { useCalendar } from '../../state/calendar';
 import { useUi } from '../../state/ui';
 import { GoogleCalendarIcon, GoogleGIcon, MicrosoftIcon, OutlookIcon } from '../icons';
 import { Modal } from '../ui/Modal';
+import { OAuthCredentials } from './OAuthCredentials';
 
 export function ConnectDialog({ provider, onClose }: { provider: Provider; onClose: () => void }) {
   const t = useT();
@@ -47,10 +48,10 @@ export function ConnectDialog({ provider, onClose }: { provider: Provider; onClo
       {!isTauri ? (
         <p className="connect-hint">{t('desktopOnly')}</p>
       ) : !configured ? (
-        <div className="connect-config">
-          <strong>{t('notConfiguredTitle')}</strong>
-          <p>{isGoogle ? t('notConfiguredGoogle') : t('notConfiguredOutlook')}</p>
-        </div>
+        <>
+          <p className="connect-hint">{t('credentialsConnectHint')}</p>
+          <OAuthCredentials only={provider} />
+        </>
       ) : (
         <>
           <p className="connect-hint">{waiting ? t('waitingForBrowser') : t('connectHint')}</p>

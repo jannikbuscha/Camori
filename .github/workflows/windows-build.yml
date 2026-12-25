@@ -1,8 +1,13 @@
 name: Windows-Build
 
-# Baut Camori für Windows (x64) und stellt zwei Dateien als Artefakt bereit:
-#   - Camori_<version>_x64-setup.exe  (Installer)
-#   - Camori.exe                      (portable, benötigt WebView2)
+# Baut Camori für Windows (x64):
+#   - Camori_<version>_x64-setup.exe     (Installer)
+#   - Camori_<version>_x64-portable.exe  (ohne Installation, benötigt WebView2)
+#
+# Beide Dateien landen als Artefakt am Lauf. Bei einem Push auf main wird zusätzlich ein
+# GitHub-Release "v<version>" (Version aus src-tauri/tauri.conf.json) angelegt, sofern es
+# für diese Version noch keins gibt. Ein Push eines Tags v* erstellt bzw. aktualisiert das
+# Release zu diesem Tag.
 on:
   push:
     branches: [main]
@@ -16,20 +21,13 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
     name: Camori (.exe)
     runs-on: windows-latest
     timeout-minutes: 60
-    env:
-      # Optional: OAuth-Client-IDs beim Build einbetten (Repository-Secrets).
-      # Fehlen sie, liest die App sie zur Laufzeit aus Umgebungsvariablen oder oauth.json.
-      CAMORI_GOOGLE_CLIENT_ID: ${{ secrets.CAMORI_GOOGLE_CLIENT_ID }}
-      CAMORI_GOOGLE_CLIENT_SECRET: ${{ secrets.CAMORI_GOOGLE_CLIENT_SECRET }}
-      CAMORI_MS_CLIENT_ID: ${{ secrets.CAMORI_MS_CLIENT_ID }}
-      CAMORI_MS_TENANT: ${{ secrets.CAMORI_MS_TENANT }}
     steps:
       - uses: actions/checkout@v4
 
@@ -58,18 +56,47 @@ jobs:
         run: cargo test --locked
 
       - name: App bauen
+        env:
+          # Optional: OAuth-Zugangsdaten beim Build einbetten (Repository-Secrets).
+          # Ohne Secrets werden sie in der App unter Einstellungen → Kalender eingetragen.
+          CAMORI_GOOGLE_CLIENT_ID: ${{ secrets.CAMORI_GOOGLE_CLIENT_ID }}
+          CAMORI_GOOGLE_CLIENT_SECRET: ${{ secrets.CAMORI_GOOGLE_CLIENT_SECRET }}
+          CAMORI_MS_CLIENT_ID: ${{ secrets.CAMORI_MS_CLIENT_ID }}
+          CAMORI_MS_TENANT: ${{ secrets.CAMORI_MS_TENANT }}
         run: npx tauri build --bundles nsis
 
       - name: Dateien einsammeln
-        shell: pwsh
+        id: collect
+        shell: bash
         run: |
-          New-Item -ItemType Directory -Force -Path out | Out-Null
-          Copy-Item src-tauri/target/release/camori.exe out/Camori.exe
-          Copy-Item src-tauri/target/release/bundle/nsis/*.exe out/
-          Get-ChildItem out | Format-Table Name, Length
+          version=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          mkdir -p out
+          cp src-tauri/target/release/camori.exe "out/Camori_${version}_x64-portable.exe"
+          cp src-tauri/target/release/bundle/nsis/*.exe out/
+          ls -l out
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v4
         with:
           name: Camori-windows-x64
           path: out/*.exe
           if-no-files-found: error
+
+      - name: GitHub-Release
+        if: github.event_name == 'push'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.collect.outputs.version }}
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then tag="$GITHUB_REF_NAME"; else tag="v$VERSION"; fi
+          if gh release view "$tag" > /dev/null 2>&1; then
+            if [ "$GITHUB_REF_TYPE" = tag ]; then
+              gh release upload "$tag" out/*.exe --clobber
+            else
+              echo "::notice::Release $tag gibt es schon. Für ein neues Release die Version in src-tauri/tauri.conf.json erhöhen."
+            fi
+          else
+            notes="**Installer:** \`Camori_${VERSION}_x64-setup.exe\` · **Ohne Installation:** \`Camori_${VERSION}_x64-portable.exe\` (benötigt WebView2, ab Windows 11 vorinstalliert)"
+            gh release create "$tag" out/*.exe --target "$GITHUB_SHA" --title "Camori $VERSION" --notes "$notes" --generate-notes
+          fi

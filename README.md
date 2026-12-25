@@ -18,7 +18,7 @@ Die App kennt genau einen Inhaltstyp: **Termine**. Sie synchronisiert sich mit *
 - **Kontextmenü:** Terminfarbe, Meeting beitreten, Meeting-Link kopieren, Termin kopieren, einfügen und löschen.
 - **Rückgängig:** Löschen und Bearbeiten lassen sich für eine einstellbare Zeit über „Rückgängig“ bzw. <kbd>Strg</kbd>+<kbd>Z</kbd> zurücknehmen.
 - **Designs:** alle 34 Material-Themes aus `src/themes/themes.yml` (Material, Material 2 und Weitere), dazu „System“, das je nach Betriebssystem-Einstellung Darker oder Lighter wählt.
-- **Einstellungen:** nur die zwei Bereiche **Kalender** (Google und Outlook verbinden und verwalten, Kalender aktivieren, Farben) und **Allgemein** (Sprache und Format, Kalender, Darstellung, Desktop-App, Bearbeiten).
+- **Einstellungen** (Zahnrad oben rechts oder <kbd>Strg</kbd>+<kbd>,</kbd>): nur die zwei Bereiche **Kalender** (OAuth-Zugangsdaten eintragen, Google und Outlook verbinden und verwalten, Kalender aktivieren, Farben) und **Allgemein** mit den Tabs Sprache & Format, Kalender, Darstellung, Desktop-App und Bearbeiten.
 - **Desktop-Integration:**
   - eigene Titelleiste
   - Start beim Systemstart
@@ -105,17 +105,20 @@ Installer bzw. Pakete für das aktuelle Betriebssystem bauen (Ergebnis unter `sr
 npm run tauri build
 ```
 
-## Windows-Build (GitHub Actions)
+## Windows-Build und Releases (GitHub Actions)
 
-Der Workflow [`.github/workflows/windows-build.yml`](.github/workflows/windows-build.yml) baut die Windows-Version automatisch:
+Die fertige Windows-Version liegt unter **[Releases](https://github.com/jannikbuscha/Camori/releases)**:
+
+- `Camori_<version>_x64-setup.exe`: der Installer (installiert bei Bedarf auch WebView2),
+- `Camori_<version>_x64-portable.exe`: läuft ohne Installation, setzt aber WebView2 voraus (ab Windows 11 vorinstalliert).
+
+Der Workflow [`.github/workflows/windows-build.yml`](.github/workflows/windows-build.yml) baut sie automatisch:
 
 - **Wann:** bei jedem Push auf `main`, bei Pull Requests auf `main`, bei Tags `v*` und manuell über *Actions → Windows-Build → Run workflow*.
-- **Was:** Er führt die Tests aus, baut die App und lädt das Artefakt **`Camori-windows-x64`** hoch. Es enthält
-  - `Camori_<version>_x64-setup.exe`: den Installer (installiert bei Bedarf auch WebView2),
-  - `Camori.exe`: die portable Version (setzt WebView2 voraus, ab Windows 11 vorinstalliert).
-- **Download:** im jeweiligen Lauf unter *Actions* ganz unten bei *Artifacts*. Artefakte werden von GitHub nach 90 Tagen gelöscht.
+- **Was:** Er führt die Tests aus, baut die App und hängt beide Dateien als Artefakt **`Camori-windows-x64`** an den Lauf (GitHub löscht Artefakte nach 90 Tagen).
+- **Release:** Bei einem Push auf `main` legt er das Release **`v<version>`** an, wobei die Version aus `src-tauri/tauri.conf.json` stammt. Gibt es das Release für diese Version schon, bleibt es unverändert. Für ein neues Release also die Version erhöhen, und zwar einheitlich in `package.json`, `src-tauri/tauri.conf.json` und `src-tauri/Cargo.toml`. Ein Push eines Tags `v*` erstellt bzw. aktualisiert das Release zu diesem Tag.
 
-Optional bettet der Workflow die OAuth-Zugangsdaten in die `.exe` ein. Dazu unter *Settings → Secrets and variables → Actions* die Repository-Secrets `CAMORI_GOOGLE_CLIENT_ID`, `CAMORI_GOOGLE_CLIENT_SECRET`, `CAMORI_MS_CLIENT_ID` und `CAMORI_MS_TENANT` anlegen (siehe unten). Das Repository ist öffentlich, die Artefakte kann also jeder mit GitHub-Konto herunterladen, und die eingebetteten Werte lassen sich aus der `.exe` auslesen. Bei Desktop-Apps gilt das als üblich, weil diese Werte laut Google und Microsoft nicht geheim sind. Wer das nicht möchte, lässt die Secrets weg und nutzt `oauth.json`.
+Optional bettet der Workflow die OAuth-Zugangsdaten in die `.exe` ein. Dazu unter *Settings → Secrets and variables → Actions* die Repository-Secrets `CAMORI_GOOGLE_CLIENT_ID`, `CAMORI_GOOGLE_CLIENT_SECRET`, `CAMORI_MS_CLIENT_ID` und `CAMORI_MS_TENANT` anlegen. Das Repository ist öffentlich, die Releases kann also jeder herunterladen, und die eingebetteten Werte lassen sich aus der `.exe` auslesen. Bei Desktop-Apps gilt das als üblich, weil diese Werte laut Google und Microsoft nicht geheim sind. Einfacher ist es meist, die Secrets wegzulassen und die Zugangsdaten direkt in der App einzutragen (siehe unten).
 
 ## Google und Outlook verbinden
 
@@ -126,18 +129,20 @@ Für die Anmeldung nutzt Camori OAuth 2.0 mit PKCE: Die App öffnet den Browser,
 1. In der [Google Cloud Console](https://console.cloud.google.com/) ein Projekt anlegen und die **Google Calendar API** aktivieren.
 2. Den OAuth-Zustimmungsbildschirm einrichten und den Scope `https://www.googleapis.com/auth/calendar` hinzufügen. Solange die App im Testmodus ist, die eigenen Konten als Testnutzer eintragen. Bei Google Workspace kann der Typ „Intern“ gewählt werden.
 3. Unter *Anmeldedaten* eine **OAuth-Client-ID vom Typ „Desktop-App“** erstellen.
-4. Client-ID und Clientschlüssel wie unten beschrieben hinterlegen. Bei Desktop-Clients gilt der Clientschlüssel laut Google nicht als geheim.
+4. Client-ID und Clientschlüssel in Camori eintragen (siehe unten). Bei Desktop-Clients gilt der Clientschlüssel laut Google nicht als geheim.
 
 ### Outlook / Microsoft 365
 
 1. Im [Microsoft Entra Admin Center](https://entra.microsoft.com/) unter *App-Registrierungen* eine neue Registrierung anlegen.
 2. Als Plattform **„Mobile und Desktopanwendungen“** hinzufügen, mit der Umleitungs-URI `http://localhost`.
 3. Unter *API-Berechtigungen* die delegierten Microsoft-Graph-Berechtigungen `User.Read`, `Calendars.ReadWrite` und `offline_access` hinzufügen. Je nach Firmenrichtlinie muss ein Administrator zustimmen.
-4. Die **Anwendungs-ID (Client-ID)** hinterlegen. Für einen reinen Firmenkalender empfiehlt es sich, zusätzlich die **Verzeichnis-ID (Tenant-ID)** anzugeben. Ohne Angabe wird `common` verwendet.
+4. Die **Anwendungs-ID (Client-ID)** in Camori eintragen. Für einen reinen Firmenkalender empfiehlt es sich, zusätzlich die **Verzeichnis-ID (Tenant-ID)** anzugeben. Ohne Angabe wird `common` verwendet.
 
 ### Zugangsdaten hinterlegen
 
-Es gibt drei Möglichkeiten. Bei mehreren Quellen gilt die Reihenfolge Umgebungsvariable, dann Build-Zeit, dann `oauth.json`.
+**Am einfachsten direkt in der App:** *Einstellungen → Kalender → Zugangsdaten* öffnen, die Werte eintragen und **Speichern** klicken. Beim Klick auf **Google Calendar** bzw. **Outlook Calendar** fragt der Verbindungsdialog die fehlenden Werte auch direkt ab. Camori speichert sie in `oauth.json` (siehe unten). Ein Neustart ist nicht nötig.
+
+Alternativ gibt es Umgebungsvariablen und eingebettete Werte. Bei mehreren Quellen gilt die Reihenfolge Umgebungsvariable, dann `oauth.json` (also die Eingabe in der App), dann beim Build eingebettete Werte. Wird ein Feld durch eine Umgebungsvariable vorgegeben, zeigt die App das unter dem Feld an.
 
 1. **Umgebungsvariablen** beim Start der App:
 
@@ -150,7 +155,7 @@ Es gibt drei Möglichkeiten. Bei mehreren Quellen gilt die Reihenfolge Umgebungs
 
 2. **Beim Build einbetten:** Wenn dieselben Variablen beim `npm run tauri build` gesetzt sind, werden sie in die App übernommen.
 
-3. **Datei `oauth.json`** im Konfigurationsordner der App. Sie wird bei jedem Verbindungsversuch neu gelesen, ein Neustart ist also nicht nötig.
+3. **Datei `oauth.json`** im Konfigurationsordner der App. In diese Datei schreibt auch die Eingabe in der App. Sie wird bei jedem Verbindungsversuch neu gelesen.
    - Linux: `~/.config/de.camori.calendar/oauth.json`
    - macOS: `~/Library/Application Support/de.camori.calendar/oauth.json`
    - Windows: `%APPDATA%\de.camori.calendar\oauth.json`
