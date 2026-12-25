@@ -105,6 +105,18 @@ Installer bzw. Pakete für das aktuelle Betriebssystem bauen (Ergebnis unter `sr
 npm run tauri build
 ```
 
+## Windows-Build (GitHub Actions)
+
+Der Workflow [`.github/workflows/windows-build.yml`](.github/workflows/windows-build.yml) baut die Windows-Version automatisch:
+
+- **Wann:** bei jedem Push auf `main`, bei Pull Requests auf `main`, bei Tags `v*` und manuell über *Actions → Windows-Build → Run workflow*.
+- **Was:** Er führt die Tests aus, baut die App und lädt das Artefakt **`Camori-windows-x64`** hoch. Es enthält
+  - `Camori_<version>_x64-setup.exe`: den Installer (installiert bei Bedarf auch WebView2),
+  - `Camori.exe`: die portable Version (setzt WebView2 voraus, ab Windows 11 vorinstalliert).
+- **Download:** im jeweiligen Lauf unter *Actions* ganz unten bei *Artifacts*. Artefakte werden von GitHub nach 90 Tagen gelöscht.
+
+Optional bettet der Workflow die OAuth-Zugangsdaten in die `.exe` ein. Dazu unter *Settings → Secrets and variables → Actions* die Repository-Secrets `CAMORI_GOOGLE_CLIENT_ID`, `CAMORI_GOOGLE_CLIENT_SECRET`, `CAMORI_MS_CLIENT_ID` und `CAMORI_MS_TENANT` anlegen (siehe unten). Das Repository ist öffentlich, die Artefakte kann also jeder mit GitHub-Konto herunterladen, und die eingebetteten Werte lassen sich aus der `.exe` auslesen. Bei Desktop-Apps gilt das als üblich, weil diese Werte laut Google und Microsoft nicht geheim sind. Wer das nicht möchte, lässt die Secrets weg und nutzt `oauth.json`.
+
 ## Google und Outlook verbinden
 
 Für die Anmeldung nutzt Camori OAuth 2.0 mit PKCE: Die App öffnet den Browser, und die Antwort wird über einen lokalen Port (`127.0.0.1` bzw. `localhost`) empfangen. Dafür braucht die App **eigene OAuth-Client-IDs**, die nicht im Repository liegen.

@@ -1,0 +1,75 @@
+name: Windows-Build
+
+# Baut Camori für Windows (x64) und stellt zwei Dateien als Artefakt bereit:
+#   - Camori_<version>_x64-setup.exe  (Installer)
+#   - Camori.exe                      (portable, benötigt WebView2)
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: windows-build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Camori (.exe)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      # Optional: OAuth-Client-IDs beim Build einbetten (Repository-Secrets).
+      # Fehlen sie, liest die App sie zur Laufzeit aus Umgebungsvariablen oder oauth.json.
+      CAMORI_GOOGLE_CLIENT_ID: ${{ secrets.CAMORI_GOOGLE_CLIENT_ID }}
+      CAMORI_GOOGLE_CLIENT_SECRET: ${{ secrets.CAMORI_GOOGLE_CLIENT_SECRET }}
+      CAMORI_MS_CLIENT_ID: ${{ secrets.CAMORI_MS_CLIENT_ID }}
+      CAMORI_MS_TENANT: ${{ secrets.CAMORI_MS_TENANT }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+
+      # aws-lc-sys (TLS) nutzt NASM für die x64-Assembler-Teile.
+      - uses: ilammy/setup-nasm@v1
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Tests (Frontend)
+        run: npm test
+
+      - name: Tests (Backend)
+        working-directory: src-tauri
+        run: cargo test --locked
+
+      - name: App bauen
+        run: npx tauri build --bundles nsis
+
+      - name: Dateien einsammeln
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          Copy-Item src-tauri/target/release/camori.exe out/Camori.exe
+          Copy-Item src-tauri/target/release/bundle/nsis/*.exe out/
+          Get-ChildItem out | Format-Table Name, Length
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Camori-windows-x64
+          path: out/*.exe
+          if-no-files-found: error
