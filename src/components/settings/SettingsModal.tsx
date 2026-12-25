@@ -1,4 +1,4 @@
-import { CalendarDays, Settings as SettingsIcon, X } from 'lucide-react';
+import { CalendarDays, CalendarRange, Languages, Monitor, Palette, PencilLine, X } from 'lucide-react';
 import { useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useT } from '../../lib/hooks';
@@ -16,7 +16,16 @@ export function SettingsModal({ page, accountId }: { page: SettingsPage; account
 
   const nav: { group: string; items: { page: SettingsPage; label: string; icon: React.ReactNode }[] }[] = [
     { group: t('integrations'), items: [{ page: 'calendar', label: t('calendarNav'), icon: <CalendarDays size={16} /> }] },
-    { group: t('settingsGroup'), items: [{ page: 'general', label: t('general'), icon: <SettingsIcon size={16} /> }] },
+    {
+      group: t('general'),
+      items: [
+        { page: 'format', label: t('langFormat'), icon: <Languages size={16} /> },
+        { page: 'view', label: t('calendarView'), icon: <CalendarRange size={16} /> },
+        { page: 'appearance', label: t('appearance'), icon: <Palette size={16} /> },
+        { page: 'desktop', label: t('desktopApp'), icon: <Monitor size={16} /> },
+        { page: 'editing', label: t('editing'), icon: <PencilLine size={16} /> },
+      ],
+    },
   ];
 
   return createPortal(
@@ -45,7 +54,7 @@ export function SettingsModal({ page, accountId }: { page: SettingsPage; account
             <X size={17} />
           </button>
           <div className="settings-scroll">
-            {page === 'calendar' ? <CalendarSettings accountId={accountId} /> : <GeneralSettings />}
+            {page === 'calendar' ? <CalendarSettings accountId={accountId} /> : <GeneralSettings section={page} />}
           </div>
         </main>
       </div>

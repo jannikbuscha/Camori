@@ -46,7 +46,7 @@ export function useKeyboardShortcuts(range: ViewRange) {
       }
       if (mod && key === ',') {
         e.preventDefault();
-        ui.openSettings('general');
+        ui.openSettings();
         return;
       }
 

@@ -1,9 +1,10 @@
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { formatKey } from '../../lib/datetime';
 import { useT } from '../../lib/hooks';
 import { isTauri } from '../../lib/platform';
 import { useWritableCalendars } from '../../state/selectors';
 import { useLocale, useSettings, type GlobalShortcutAction, type ViewType } from '../../state/settings';
+import type { GeneralSection } from '../../state/ui';
 import { SYSTEM_THEME_ID, THEME_GROUPS, THEMES } from '../../themes';
 import { TimeZoneField } from '../editor/Fields';
 import { Select, type SelectOption } from '../ui/Select';
@@ -31,18 +32,8 @@ function ThemeSwatch({ bg, accent }: { bg: string; accent: string }) {
   );
 }
 
-export type GeneralTab = 'format' | 'calendar' | 'appearance' | 'desktop' | 'editing';
-
-// Remembers the last opened tab while the app is running.
-let lastTab: GeneralTab = 'format';
-
-export function GeneralSettings() {
+export function GeneralSettings({ section }: { section: GeneralSection }) {
   const t = useT();
-  const [tab, setTab] = useState<GeneralTab>(lastTab);
-  const selectTab = (next: GeneralTab) => {
-    lastTab = next;
-    setTab(next);
-  };
   const s = useSettings();
   const locale = useLocale();
   const writable = useWritableCalendars();
@@ -80,32 +71,19 @@ export function GeneralSettings() {
     })),
   ];
 
-  const tabs: { id: GeneralTab; label: string }[] = [
-    { id: 'format', label: t('langFormat') },
-    { id: 'calendar', label: t('calendarSection') },
-    { id: 'appearance', label: t('appearance') },
-    { id: 'desktop', label: t('desktopApp') },
-    { id: 'editing', label: t('editing') },
-  ];
+  const titles: Record<GeneralSection, string> = {
+    format: t('langFormat'),
+    view: t('calendarView'),
+    appearance: t('appearance'),
+    desktop: t('desktopApp'),
+    editing: t('editing'),
+  };
 
   return (
     <div className="settings-page general">
-      <div className="settings-tabs" role="tablist" aria-label={t('general')}>
-        {tabs.map((tb) => (
-          <button
-            key={tb.id}
-            type="button"
-            role="tab"
-            aria-selected={tab === tb.id}
-            className={`settings-tab${tab === tb.id ? ' active' : ''}`}
-            onClick={() => selectTab(tb.id)}
-          >
-            {tb.label}
-          </button>
-        ))}
-      </div>
-      {tab === 'format' && (
-        <section className="settings-section" role="tabpanel" aria-label={t('langFormat')}>
+      <h2 className="settings-h2">{titles[section]}</h2>
+      {section === 'format' && (
+        <section className="settings-section">
           <Row label={t('language')}>
             <Select
               value={s.language}
@@ -148,8 +126,8 @@ export function GeneralSettings() {
         </section>
       )}
 
-      {tab === 'calendar' && (
-        <section className="settings-section" role="tabpanel" aria-label={t('calendarSection')}>
+      {section === 'view' && (
+        <section className="settings-section">
           <Row label={t('startView')}>
             <Select value={s.startView} onChange={(v) => update({ startView: v })} options={viewOptions} />
           </Row>
@@ -239,8 +217,8 @@ export function GeneralSettings() {
         </section>
       )}
 
-      {tab === 'appearance' && (
-        <section className="settings-section" role="tabpanel" aria-label={t('appearance')}>
+      {section === 'appearance' && (
+        <section className="settings-section">
           <Row label={t('design')}>
             <Select value={s.theme} onChange={(v) => update({ theme: v })} options={themeOptions} menuClassName="theme-menu" />
           </Row>
@@ -250,8 +228,8 @@ export function GeneralSettings() {
         </section>
       )}
 
-      {tab === 'desktop' && (
-        <section className="settings-section" role="tabpanel" aria-label={t('desktopApp')}>
+      {section === 'desktop' && (
+        <section className="settings-section">
           {!isTauri && <p className="settings-note muted">{t('desktopOnly')}</p>}
           <div className="settings-toggles">
             <Toggle checked={s.launchAtLogin} onChange={(v) => update({ launchAtLogin: v })} label={t('launchAtLogin')} disabled={!isTauri} />
@@ -282,8 +260,8 @@ export function GeneralSettings() {
         </section>
       )}
 
-      {tab === 'editing' && (
-        <section className="settings-section" role="tabpanel" aria-label={t('editing')}>
+      {section === 'editing' && (
+        <section className="settings-section">
           <Row label={t('undoTime')} info={t('undoTimeInfo')}>
             <Select
               value={s.undoSeconds}

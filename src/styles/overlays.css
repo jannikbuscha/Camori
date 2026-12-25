@@ -139,16 +139,21 @@
 
 /* Calendar menu */
 .calendar-menu {
-  width: 300px;
+  min-width: 200px;
+  max-width: 300px;
 }
 
-.cal-group-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  color: var(--fg-muted);
+.cal-group + .cal-group {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--surface-border);
+}
+
+.cal-group-label {
+  padding: 4px 10px 2px;
+  font-size: 12px;
   font-weight: 600;
+  color: var(--fg-muted);
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -175,12 +180,6 @@
   white-space: nowrap;
 }
 
-.cal-inactive {
-  font-size: 12px;
-  color: var(--fg-muted);
-  padding: 2px 10px 6px 34px;
-}
-
 .link-btn {
   text-decoration: underline;
   font-weight: 600;
@@ -189,12 +188,6 @@
 
 .link-btn:hover {
   color: var(--fg-strong);
-}
-
-.menu-footer {
-  display: flex;
-  gap: 8px;
-  padding: 4px 4px 2px;
 }
 
 /* Context menu & color picker */

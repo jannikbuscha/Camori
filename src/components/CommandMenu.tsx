@@ -58,7 +58,7 @@ export function CommandMenu() {
         run: () => ui.setView(v),
       })),
       ...(isTauri ? [{ id: 'sync', label: t('sync'), icon: <RefreshCw size={15} />, run: () => void syncNow() }] : []),
-      { id: 'settings', label: t('cmdOpenSettings'), icon: <Settings size={15} />, run: () => ui.openSettings('general') },
+      { id: 'settings', label: t('cmdOpenSettings'), icon: <Settings size={15} />, run: () => ui.openSettings() },
       { id: 'connect', label: t('cmdConnect'), icon: <CalendarDays size={15} />, run: () => ui.openSettings('calendar') },
       {
         id: 'theme-system',

@@ -30,10 +30,7 @@ const de = {
   mergeDuplicatesInfo: 'Termine mit gleichem Titel und gleicher Zeit aus mehreren Kalendern werden nur einmal angezeigt.',
   weekShort: 'KW',
 
-  connectCalendar: 'Kalender verbinden',
   settings: 'Einstellungen',
-  inactiveCalendars: '+{n} Kalender nicht aktiv',
-  manage: 'verwalten',
   localAccount: 'Camori',
   localCalendar: 'Kalender',
 
@@ -117,7 +114,6 @@ const de = {
 
   integrations: 'Integrationen',
   calendarNav: 'Kalender',
-  settingsGroup: 'Einstellungen',
   general: 'Allgemein',
   connectTitle: 'Kalender verbinden',
   connectDesc: 'Verbinde deine Kalender und organisiere berufliche und private Termine an einem Ort.',
@@ -154,7 +150,7 @@ const de = {
   h12: '12 Std.',
   weekStart: 'Woche beginnt am',
   timezoneSetting: 'Zeitzone',
-  calendarSection: 'Kalender',
+  calendarView: 'Kalenderansicht',
   startView: 'Startansicht des Kalenders',
   backToToday: 'Zurück zu heute',
   backToTodayInfo: 'Springt nach einer Zeit ohne Aktivität automatisch zum heutigen Tag zurück.',
@@ -277,10 +273,7 @@ const en: Record<MessageKey, string> = {
   mergeDuplicatesInfo: 'Events with the same title and time from several calendars are shown only once.',
   weekShort: 'W',
 
-  connectCalendar: 'Connect calendar',
   settings: 'Settings',
-  inactiveCalendars: '+{n} calendars inactive',
-  manage: 'manage',
   localAccount: 'Camori',
   localCalendar: 'Calendar',
 
@@ -364,7 +357,6 @@ const en: Record<MessageKey, string> = {
 
   integrations: 'Integrations',
   calendarNav: 'Calendars',
-  settingsGroup: 'Settings',
   general: 'General',
   connectTitle: 'Connect calendars',
   connectDesc: 'Connect your calendars and organize work and personal events in one place.',
@@ -401,7 +393,7 @@ const en: Record<MessageKey, string> = {
   h12: '12 h',
   weekStart: 'Week starts on',
   timezoneSetting: 'Time zone',
-  calendarSection: 'Calendar',
+  calendarView: 'Calendar view',
   startView: 'Default view',
   backToToday: 'Back to today',
   backToTodayInfo: 'Jumps back to today automatically after a period of inactivity.',

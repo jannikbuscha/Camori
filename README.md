@@ -18,7 +18,7 @@ Die App kennt genau einen Inhaltstyp: **Termine**. Sie synchronisiert sich mit *
 - **Kontextmenü:** Terminfarbe, Meeting beitreten, Meeting-Link kopieren, Termin kopieren, einfügen und löschen.
 - **Rückgängig:** Löschen und Bearbeiten lassen sich für eine einstellbare Zeit über „Rückgängig“ bzw. <kbd>Strg</kbd>+<kbd>Z</kbd> zurücknehmen.
 - **Designs:** alle 34 Material-Themes aus `src/themes/themes.yml` (Material, Material 2 und Weitere), dazu „System“, das je nach Betriebssystem-Einstellung Darker oder Lighter wählt.
-- **Einstellungen** (Zahnrad oben rechts oder <kbd>Strg</kbd>+<kbd>,</kbd>): nur die zwei Bereiche **Kalender** (OAuth-Zugangsdaten eintragen, Google und Outlook verbinden und verwalten, Kalender aktivieren, Farben) und **Allgemein** mit den Tabs Sprache & Format, Kalender, Darstellung, Desktop-App und Bearbeiten.
+- **Einstellungen** (Zahnrad oben rechts oder <kbd>Strg</kbd>+<kbd>,</kbd>): nur die zwei Bereiche **Kalender** (OAuth-Zugangsdaten eintragen, Google und Outlook verbinden und verwalten, Kalender aktivieren, Farben) und **Allgemein** mit eigenen Einträgen in der linken Navigation für Sprache & Format, Kalenderansicht, Darstellung, Desktop-App und Bearbeiten.
 - **Desktop-Integration:**
   - eigene Titelleiste
   - Start beim Systemstart

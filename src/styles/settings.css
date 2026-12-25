@@ -306,6 +306,12 @@
     overflow-x: auto;
   }
 
+  .settings-nav-group {
+    display: flex;
+    flex: none;
+    gap: 6px;
+  }
+
   .settings-nav-group + .settings-nav-group {
     margin-top: 0;
   }
@@ -322,6 +328,8 @@
   .settings-close {
     top: -46px;
     right: 8px;
+    background: var(--sidebar);
+    box-shadow: -14px 0 12px var(--sidebar);
   }
 
   .settings-content {
@@ -355,50 +363,6 @@
   .setting-control .tz-field {
     width: 100%;
   }
-}
-
-/* Tabs inside "Allgemein" */
-.settings-tabs {
-  display: flex;
-  gap: 2px;
-  margin: -10px 0 22px;
-  border-bottom: 1px solid var(--surface-border);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.settings-tabs::-webkit-scrollbar {
-  display: none;
-}
-
-.settings-tab {
-  position: relative;
-  flex: none;
-  padding: 8px 10px 11px;
-  border-radius: var(--radius) var(--radius) 0 0;
-  font-weight: 700;
-  color: var(--fg);
-  white-space: nowrap;
-}
-
-.settings-tab:hover {
-  color: var(--fg-strong);
-  background: var(--hover);
-}
-
-.settings-tab.active {
-  color: var(--fg-strong);
-}
-
-.settings-tab.active::after {
-  content: '';
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: -1px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--fg-strong);
 }
 
 /* OAuth credentials */

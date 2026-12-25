@@ -64,7 +64,9 @@ export interface ClipboardEvent extends EventInput {
   durationDays: number;
 }
 
-export type SettingsPage = 'calendar' | 'general';
+/** Sections of "Allgemein", each with its own entry in the settings sidebar. */
+export type GeneralSection = 'format' | 'view' | 'appearance' | 'desktop' | 'editing';
+export type SettingsPage = 'calendar' | GeneralSection;
 
 interface UiState {
   view: ViewType;
@@ -192,7 +194,7 @@ export const useUi = create<UiState>((set, get) => ({
   setSlotPreview(slotPreview) {
     set({ slotPreview });
   },
-  openSettings(page = 'general', accountId) {
+  openSettings(page = 'format', accountId) {
     set({ settings: { page, accountId }, editor: null, contextMenu: null, commandMenu: false });
   },
   closeSettings() {
